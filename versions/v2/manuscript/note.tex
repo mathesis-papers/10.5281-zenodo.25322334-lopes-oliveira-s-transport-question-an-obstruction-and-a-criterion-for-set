@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Lopes--Oliveira's transport question: an obstruction and a criterion for set-valued bounds},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Conditional entropy and Wasserstein distance; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\hni}{h_{\mathrm{ni}}}
+\newcommand{\Pni}{P_{\mathrm{ni}}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\one}{\mathbf 1}
+\title{Lopes--Oliveira's transport question:\\an obstruction and a criterion for set-valued bounds}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the question about a ``similar expression'' in Lopes and Oliveira,
+\emph{Thermodynamic Formalism for Non-Invariant Probabilities},
+arXiv:2611.13904v1, Section~8, p.~36, the extension keeping the classical
+equilibrium as a fixed target fails: their two-point maximal-entropy
+measure has zero non-invariant pressure deficit and Wasserstein distance
+$1/6$ from the fair Bernoulli equilibrium. The obstruction is the freedom
+to change the entire future without changing the conditional first-symbol
+entropy. For constant potentials on every finite full shift, we characterize
+the zero-deficit measures and prove a transport bound to this set, with
+constant $1/(2\sqrt2)$, optimal already for the binary alphabet. The
+same conditional coupling gives a corresponding bound for normalized
+positive H\"older Jacobians. For an arbitrary Lipschitz potential, we show
+that a square-root deficit bound to the maximizing set holds exactly when
+the maximum of its conditional log-partition function has quadratic
+growth away from the maximizing tails. A Lipschitz example with a flatter
+maximum excludes any universal extension to unnormalized potentials.
+\end{abstract}
+
+\section{The question and the fixed target}
+Lopes and Oliveira ask whether an invariant-measure transport estimate
+extends to all Borel probabilities when classical entropy and pressure are
+replaced by their non-invariant counterparts \cite[Section~8, p.~36]{LO}.
+We show that keeping the same classical equilibrium as the target is
+impossible. We give a sharp set-valued replacement for constant potentials
+and characterize when such an estimate holds for Lipschitz potentials.
+The measure producing the obstruction is already their Example~45
+(also Example~64); the calculation below identifies its exact transport
+distance and explains which part of the target must be allowed to vary.
+
+The estimate motivating the question compares an invariant probability
+with the equilibrium state of a H\"older potential; see
+Maxmud \cite[Introduction, equation~(2)]{Maxmud}. Invariance is an explicit
+hypothesis there. Lopes and Oliveira's Theorem~26 already shows
+nonuniqueness of the maximizing probability for normalized potentials.
+This nonuniqueness precludes any estimate that vanishes at every maximizer
+and measures distance to one fixed probability. Our replacement uses
+conditional maximal coupling and the finite-alphabet Pinsker inequality;
+we include the quantitative argument in full.
+The general formula for transport on compact ultrametric spaces in
+Kloeckner \cite[Lemma~3.1, equation~(2)]{Kloeckner} also evaluates the
+two-point distance. Lopes and Mengue \cite[Theorem~10]{LM} identify the
+relative entropy of a joint law with respect to a probability kernel
+and the same second marginal. Together with the diameter bound of
+Gibbs and Su \cite[Theorem~4]{GS} and the transport form of Pinsker's
+inequality \cite[Section~3.4, Remark~3.4.6]{RS}, this gives the normalized
+transport estimate once the maximizing set is identified. The criterion
+for unnormalized potentials below additionally controls the future.
+
+Let $d\ge2$, let $\Omega_d=\{1,\ldots,d\}^{\mathbb N_{\ge1}}$, and write
+$\sigma(x_1,x_2,\ldots)=(x_2,x_3,\ldots)$. Equip this space with its
+Borel sigma-algebra $\mathcal F$ and the metric
+\[
+ r(x,y)=\begin{cases}0,&x=y,\\
+ 2^{-\min\{k\ge1:x_k\ne y_k\}},&x\ne y.
+ \end{cases}
+\]
+Let $\M_d$ be the set of Borel probability measures. For $\nu,\rho\in\M_d$,
+define $W_1(\nu,\rho)$ as the infimum of the costs $\int r\,d\pi$
+over all couplings $\pi$ of these measures. All logarithms are natural,
+with $0\log0=0$.
+
+Following \cite[Definition~1, equations~(1) and~(10)]{LO}, put
+\begin{align}
+ \hni(\nu)&=\int -\sum_{j=1}^d p_j(x)\log p_j(x)\,d\nu(x),
+ &p_j&=\mathbb E_\nu[\one_{\{x_1=j\}}\mid\sigma^{-1}\mathcal F],\label{eq:entropy}\\
+ \Pni(\phi)&=\sup_{\nu\in\M_d}\left(\hni(\nu)+\int\phi\,d\nu\right).
+ \label{eq:pressure}
+\end{align}
+The conditioning in \eqref{eq:entropy} retains every coordinate from the
+second onward. Let $\mu_\phi$ be the unique invariant classical equilibrium
+for the H\"older potential $\phi$. The particular extension at issue is
+\begin{equation}
+ W_1(\nu,\mu_\phi)\le C\sqrt{\Pni(\phi)-\hni(\nu)-\int\phi\,d\nu}
+ \qquad(\nu\in\M_d),\label{eq:fixed}
+\end{equation}
+with one finite constant $C=C(d,\phi)$. This fixes the classical target in
+the displayed estimate preceding the authors' question. The phrase
+``similar expression'' also allows other choices of target; the negative
+answer here concerns \eqref{eq:fixed}.
+
+\section{A zero-deficit measure separated from equilibrium}
+Set $d=2$, $a=(1,1,1,\ldots)$, $b=(2,1,1,\ldots)$, and
+\[
+ \nu_0=\tfrac12\delta_a+\tfrac12\delta_b,
+ \qquad m=(\tfrac12,\tfrac12)^{\otimes\mathbb N_{\ge1}},
+ \qquad \phi\equiv-\log2.
+\]
+Thus $\nu_0$ has a fair first symbol and a deterministic future. This is
+the maximal-entropy case of \cite[Example~45]{LO}.
+
+\begin{theorem}\label{thm:obstruction}
+The unique invariant classical equilibrium for $\phi$ is $m$, and
+\[
+ \Pni(\phi)=0,\qquad \hni(\nu_0)=\log2,\qquad
+ \Pni(\phi)-\hni(\nu_0)-\int\phi\,d\nu_0=0.
+\]
+Moreover, $W_1(\nu_0,m)=1/6$, and $W_1(\nu_0,\rho)\ge1/8$ for every
+invariant $\rho\in\M_2$. Consequently \eqref{eq:fixed} fails for every
+finite real $C$.
+\end{theorem}
+\begin{proof}
+The entropy of a probability vector on two symbols is at most $\log2$,
+with equality precisely at $(1/2,1/2)$, by strict concavity of
+$-t\log t$. Under $\nu_0$ the entire future is constant, so both
+conditional probabilities in \eqref{eq:entropy} equal $1/2$ almost surely.
+It follows that $\hni(\nu_0)=\log2$. The entropy bound applied pointwise
+in \eqref{eq:entropy} gives $\Pni(-\log2)\le0$, and $\nu_0$ attains zero.
+The integral of the potential is $-\log2$, proving the deficit identity.
+
+For an invariant law, \eqref{eq:entropy} equals its Kolmogorov--Sinai
+entropy \cite[Theorem~13, item~6]{LO}. Hence $m$ maximizes the
+classical free energy. If an invariant law $\rho$ also maximizes it,
+its conditional first-symbol probabilities given the entire future
+equal $1/2$ almost surely, by the equality case of the entropy bound.
+Thus, for every Borel $B\subseteq\Omega_2$ and $j\in\{1,2\}$,
+\[
+ \rho(\{x:x_1=j,\ \sigma x\in B\})
+ =\tfrac12\rho(\sigma^{-1}B)=\tfrac12\rho(B).
+\]
+Iterating this identity gives mass $2^{-n}$ to each length-$n$ cylinder.
+These cylinders generate $\mathcal F$, so $\rho=m$.
+
+For each $y\in\Omega_2$, the nearer of $a$ and $b$ is the point whose
+first symbol equals $y_1$. Its distance from $y$ is at most $1/4$,
+whereas the other point is at distance $1/2$. The map
+$y\mapsto(y_1,1,1,\ldots)$ sends $m$ to $\nu_0$, so this pointwise
+nearest-point choice is an admissible optimal coupling. Under $m$,
+the first symbol $2$ among coordinates $2,3,\ldots$ occurs at $k$
+with probability $2^{-(k-1)}$. The exceptional all-$1$ future has
+probability zero. Therefore
+\begin{equation}
+ W_1(\nu_0,m)=\sum_{k=2}^{\infty}2^{-k}2^{-(k-1)}=\frac16.
+ \label{eq:exact}
+\end{equation}
+This is a convergent geometric series of nonnegative costs.
+
+For the assertion about every invariant target, define
+$g(x)=(\one_{\{x_2=1\}}-\one_{\{x_1=1\}})/4$.
+If $x,y$ first differ at coordinate $1$, then
+$|g(x)-g(y)|\le1/2=r(x,y)$; if they first differ at coordinate $2$,
+the bound is $1/4=r(x,y)$; if they agree in the first two coordinates,
+the difference is zero. Thus $g$ is $1$-Lipschitz. Its integral is
+$1/8$ under $\nu_0$ and zero under every invariant $\rho$.
+For every coupling of these laws,
+\[
+ \tfrac18=\int(g(x)-g(y))\,d\pi\le\int r(x,y)\,d\pi.
+\]
+Taking the infimum proves the lower bound. In \eqref{eq:fixed} at
+$\nu_0$, the right side is $C\sqrt0=0$, including $C\le0$.
+\end{proof}
+
+\section{A set-valued replacement for constant potentials}
+Let $u_d$ be the uniform law on $\{1,\ldots,d\}$. For
+$\eta\in\M_d$, define
+\[
+ R\eta=\Law(I,T_1,T_2,\ldots),\qquad
+ \Z_d=\{R\eta:\eta\in\M_d\},
+\]
+where $I\sim u_d$ and $T\sim\eta$ are independent.
+Thus $R\eta=L_{1/d}^*\eta$ in the notation of
+\cite[Example~62]{LO}. Define $W_1(\nu,\Z_d)=\inf_{\zeta\in\Z_d}W_1(\nu,\zeta)$.
+
+\begin{theorem}\label{thm:set}
+For every $d\ge2$ and constant potential $\phi\equiv c$,
+$\Pni(c)=c+\log d$, and its maximizing measures are exactly $\Z_d$.
+For every $\nu\in\M_d$, writing $\eta=\sigma_*\nu$, one has
+\begin{equation}
+ W_1(\nu,\Z_d)\le W_1(\nu,R\eta)
+ \le\frac{1}{2\sqrt2}\sqrt{\log d-\hni(\nu)}.
+ \label{eq:set}
+\end{equation}
+The constant $1/(2\sqrt2)$ cannot be decreased in the bound for
+$W_1(\nu,\Z_d)$ or in the bound for $W_1(\nu,R\sigma_*\nu)$,
+already when $d=2$.
+\end{theorem}
+\begin{proof}
+Under the identification $x=(j,t)$ of first symbol and entire future,
+write $\nu(dj,dt)=p_j(t)\eta(dt)$. These measurable conditional
+probabilities exist because the symbol space is finite: explicitly,
+$p_j$ is the Radon--Nikodym density with respect to $\eta$ of the
+measure $B\mapsto\nu(\{x:x_1=j,\sigma x\in B\})$. Their sum is one
+$\eta$-almost everywhere; set $p=u_d$ on any exceptional null set.
+Equation~\eqref{eq:entropy} becomes
+\begin{equation}
+ \log d-\hni(\nu)
+ =\int D(p(t)\Vert u_d)\,d\eta(t),\qquad
+ D(p\Vert u_d)=\sum_{j=1}^d p_j\log(dp_j).
+ \label{eq:conditionalD}
+\end{equation}
+The entropy bound and its strict equality case give
+$\hni(\nu)\le\log d$, with equality exactly when
+$p(t)=u_d$ almost everywhere. This is precisely $\nu=R\eta$.
+Every $R\eta$ has that entropy, so the pressure and its complete
+maximizing set follow.
+
+For completeness, the finite-alphabet Pinsker inequality used below is
+\begin{equation}
+ \TV(p,u_d):=\tfrac12\sum_j|p_j-1/d|
+ \le\sqrt{D(p\Vert u_d)/2}.\label{eq:pinsker}
+\end{equation}
+If $p\ne u_d$, put $A=\{j:p_j>1/d\}$, $a=p(A)$ and $b=u_d(A)$.
+Then $0<b<1$ and $a-b=\TV(p,u_d)$. The log-sum inequality, obtained
+by convexity of $s\log s$ on each of $A$ and its complement, gives
+\[
+ D(p\Vert u_d)\ge F_b(a),\qquad
+ F_b(s)=s\log(s/b)+(1-s)\log((1-s)/(1-b)).
+\]
+On $(0,1)$, $F_b(b)=F_b'(b)=0$ and
+$F_b''(s)=1/[s(1-s)]\ge4$. Integrating twice from $b$ to $a$
+gives $F_b(a)\ge2(a-b)^2$. Continuity gives the same result at
+$a=1$; the case $p=u_d$ is immediate. This proves
+\eqref{eq:pinsker}; see also \cite[Section~I, equation~(1)]{SV},
+whose variational distance is twice our $\TV$.
+
+We now couple $p(t)$ and $u_d$ for each fixed future $t$.
+Put $r_i(t)=\min(p_i(t),1/d)$ and
+$\delta(t)=1-\sum_i r_i(t)=\TV(p(t),u_d)$.
+When $\delta>0$, use the matrix
+\[
+ K_{ij}(t)=r_i(t)\one_{\{i=j\}}+
+ \frac{(p_i(t)-r_i(t))(1/d-r_j(t))}{\delta(t)}.
+\]
+When $\delta=0$, set $K_{ij}=\one_{\{i=j\}}/d$.
+This is a measurable probability kernel with row sums $p_i(t)$,
+column sums $1/d$, and off-diagonal mass $\delta(t)$.
+Indeed, both residual vectors have sum $\delta$, and their
+coordinatewise products vanish. Integrate this kernel against
+$\eta(dt)$ and couple $(i,t)$ with $(j,t)$.
+The marginals are $\nu$ and $R\eta$, and the distance is $1/2$
+on every off-diagonal pair. Therefore
+\[
+ W_1(\nu,R\eta)\le\tfrac12\int\TV(p(t),u_d)\,d\eta(t)
+ \le\frac{1}{2\sqrt2}\int\sqrt{D(p(t)\Vert u_d)}\,d\eta(t)
+ \le\frac{1}{2\sqrt2}\sqrt{\log d-\hni(\nu)}.
+\]
+The last step is Cauchy--Schwarz for the probability $\eta$, followed
+by \eqref{eq:conditionalD}. All integrands are bounded:
+$0\le D(p\Vert u_d)\le\log d$. This proves \eqref{eq:set}.
+
+For sharpness, retain the points $a,b$ from Theorem~\ref{thm:obstruction}
+and take
+$\nu_\varepsilon=(1/2+\varepsilon)\delta_a+(1/2-\varepsilon)\delta_b$,
+where $0<|\varepsilon|<1/2$. Every member of $\Z_2$ has a fair
+first symbol. Thus any coupling with $\nu_\varepsilon$ has first-symbol
+mismatch probability at least $|\varepsilon|$ and cost at least
+$|\varepsilon|/2$. A coupling to $R\delta_a=\nu_0$ attains that cost,
+so
+\[
+ W_1(\nu_\varepsilon,\Z_2)
+ =W_1(\nu_\varepsilon,\nu_0)=|\varepsilon|/2.
+\]
+Its deficit is
+\[
+ D_\varepsilon=(\tfrac12+\varepsilon)\log(1+2\varepsilon)
+ +(\tfrac12-\varepsilon)\log(1-2\varepsilon).
+\]
+Since $D_0=D'_0=0$ and $D''_\varepsilon=4/(1-4\varepsilon^2)$,
+$D_\varepsilon/\varepsilon^2\to2$ as $\varepsilon\to0$.
+Consequently $(|\varepsilon|/2)/\sqrt{D_\varepsilon}\to1/(2\sqrt2)$.
+\end{proof}
+
+\begin{corollary}\label{cor:normalized}
+Let $J:\Omega_d\to(0,\infty)$ be H\"older and satisfy
+$\sum_{j=1}^d J(jt)=1$ for every $t\in\Omega_d$, where $jt$ means
+the sequence obtained by prepending $j$ to $t$. Define
+\[
+ R_J\eta(dj,dt)=J(jt)\eta(dt),\qquad
+ \Z_J=\{R_J\eta:\eta\in\M_d\}.
+\]
+Then $\Pni(\log J)=0$, its maximizing set is $\Z_J$, and for all
+$\nu\in\M_d$,
+\begin{equation}
+ W_1(\nu,\Z_J)\le W_1(\nu,R_J\sigma_*\nu)
+ \le\frac{1}{2\sqrt2}
+ \sqrt{-\hni(\nu)-\int\log J\,d\nu}.\label{eq:normalized}
+\end{equation}
+No single fixed probability can replace $\Z_J$ in an estimate with
+this deficit that holds for every $\nu\in\M_d$.
+\end{corollary}
+\begin{proof}
+In the conditional representation above, put $q_j(t)=J(jt)$.
+For probability vectors with $q_j>0$, write
+$D(p\Vert q)=\sum_j p_j\log(p_j/q_j)$.
+Since $J$ is positive and continuous on compact $\Omega_d$, the
+coordinates $q_j$ have a common positive lower bound. Hence
+$D(p(t)\Vert q(t))$ is bounded. Direct substitution gives
+\[
+ -\hni(\nu)-\int\log J\,d\nu
+ =\int D(p(t)\Vert q(t))\,d\eta(t)\ge0,
+ \qquad \eta=\sigma_*\nu.
+\]
+Equality holds precisely at $p=q$ almost everywhere, or
+$\nu=R_J\eta$. This proves the pressure and maximizing-set assertions,
+consistent with \cite[Proposition~20 and Theorem~26]{LO}.
+The density of $\nu$ with respect to $R_J\eta$ is $p_j(t)/q_j(t)$
+on the $j$th slice. Thus the displayed deficit is also the ordinary
+relative entropy $D(\nu\Vert R_J\eta)$, in the setting of
+\cite[Theorem~10]{LM}. The diameter bound and Pinsker yield
+\eqref{eq:normalized} directly.
+The proof of \eqref{eq:pinsker} works for any strictly positive
+probability vector $q$: replace $b=u_d(A)$ by $b=q(A)$.
+In the coupling matrix take $r_i=\min(p_i,q_i)$ and use
+$K_{ij}=r_i\one_{\{i=j\}}+(p_i-r_i)(q_j-r_j)/\delta$
+when $\delta>0$; at zero residual use the diagonal
+coupling with masses $q_i$. The identical cost estimate and
+Cauchy--Schwarz prove \eqref{eq:normalized}.
+Finally $\sigma_*R_J\eta=\eta$, so different choices of $\eta$
+give distinct zero-deficit laws. An estimate to a single target
+would force all of them to equal that target.
+\end{proof}
+
+\section{A criterion for general Lipschitz potentials}
+The normalized bounds follow from conditional Pinsker's inequality and
+the maximizing families of \cite{LO}. For a general continuous potential
+$\phi$ define its conditional log-partition function and probabilities by
+\[
+ F(t)=\log\sum_{j=1}^d e^{\phi(jt)},\qquad
+ q_j(t)=e^{\phi(jt)-F(t)}.
+\]
+Write $M=\max_t F(t)$, $S=\{t:F(t)=M\}$, and
+$g(t)=M-F(t)$. Let $R_q$ denote prepending according to $q(t)$,
+so $R_q\eta(dj,dt)=q_j(t)\eta(dt)$. Compactness gives $S\ne\varnothing$.
+
+\begin{theorem}\label{thm:criterion}
+For every continuous $\phi$, $\Pni(\phi)=M$ and its maximizing set is
+\[
+ \Z_\phi=\{R_q\eta:\eta\in\M_d,\ \eta(S)=1\}.
+\]
+If $\phi$ is Lipschitz with constant $L$ for $r$, then a finite constant
+$C>0$ satisfying
+\begin{equation}
+ W_1(\nu,\Z_\phi)\le C\sqrt{\Pni(\phi)-\hni(\nu)-\int\phi\,d\nu}
+ \quad(\nu\in\M_d)\label{eq:general}
+\end{equation}
+exists if and only if there is a $\kappa>0$ such that
+\begin{equation}
+ g(t)\ge\kappa\,r(t,S)^2\quad(t\in\Omega_d),
+ \qquad r(t,S)=\min_{s\in S}r(t,s).\label{eq:growth}
+\end{equation}
+In the sufficient direction one may take
+$C=\sqrt{1/8+(1/2+L/4)^2/\kappa}$.
+\end{theorem}
+\begin{proof}
+For $\nu(dj,dt)=p_j(t)\eta(dt)$ as before, substitute
+$\phi(jt)=\log q_j(t)+F(t)$ to obtain
+\begin{equation}
+ M-\hni(\nu)-\int\phi\,d\nu
+ =\int D(p(t)\Vert q(t))\,d\eta(t)+\int g(t)\,d\eta(t).
+ \label{eq:split}
+\end{equation}
+Both integrals are nonnegative and vanish together exactly when
+$p=q$ almost everywhere and $\eta(S)=1$. Choosing any $s\in S$ and
+$\nu=R_q\delta_s$ attains $M$, proving the pressure and zero-set formula.
+Denote the two integrals in \eqref{eq:split} by $A$ and $B$.
+The conditional coupling in Corollary~\ref{cor:normalized} costs at most
+$\sqrt{A}/(2\sqrt2)$ to move $\nu$ to $R_q\eta$.
+
+Choose a measurable nearest point $s(t)\in S$. For $t\in S$ take
+$s(t)=t$. Otherwise take the longest initial word of $t$ whose cylinder
+meets $S$, allowing the empty word, and use a fixed point of $S$ in
+that cylinder. Closedness ensures this word is finite and maximality
+ensures the chosen point minimizes distance. Each finite-word case is
+Borel, so the map is measurable. Couple $t$ to $s(t)$ and then couple
+$q(t)$ to $q(s(t))$ maximally. Equal first symbols cost $r(t,s(t))/2$,
+and unequal first symbols cost $1/2$. The second probability has law
+$R_q(s_*\eta)\in\Z_\phi$.
+
+For any $t,s$, set $v_j=\phi(js)-\phi(jt)$ and interpolate logits by
+$\phi(jt)+u v_j$ for $0\le u\le1$. The corresponding probabilities
+$q_j^u$ satisfy $(q_j^u)'=q_j^u(v_j-\sum_i q_i^u v_i)$, hence
+$\frac12\sum_j|(q_j^u)'|\le\max_i|v_i|\le Lr(t,s)/2$.
+Integration gives $\TV(q(t),q(s))\le Lr(t,s)/2$. The expected cost of
+the second coupling is therefore at most
+$(1/2+L/4)\int r(t,S)\,d\eta(t)$.
+Under \eqref{eq:growth}, Cauchy--Schwarz bounds this integral by
+$\sqrt{B/\kappa}$. The triangle inequality for $W_1$ and a second
+Cauchy--Schwarz inequality give
+\[
+ W_1(\nu,\Z_\phi)\le\frac{\sqrt A}{2\sqrt2}
+ +\frac{1/2+L/4}{\sqrt\kappa}\sqrt B
+ \le\sqrt{1/8+(1/2+L/4)^2/\kappa}\sqrt{A+B}.
+\]
+
+Conversely, for each $t$ let $\nu=R_q\delta_t$. Its deficit is $g(t)$.
+The shift is $2$-Lipschitz, so the cost of every coupling of $\nu$ to
+a maximizing measure is at least half the cost of its projected
+coupling of $\delta_t$ to a probability supported on $S$. This is at
+least $r(t,S)/2$. Thus \eqref{eq:general} implies
+$g(t)\ge r(t,S)^2/(4C^2)$, proving necessity.
+\end{proof}
+
+\begin{corollary}\label{cor:flat}
+For every $d\ge2$ and real $p>2$ the Lipschitz potential
+$\phi(jt)=-\log d-r(t,a)^p$, where $a=(1,1,\ldots)$, has a unique
+ni-maximizer but admits no estimate \eqref{eq:general}.
+\end{corollary}
+\begin{proof}
+Distance to $a$ is $1$-Lipschitz, the function $u\mapsto u^p$ is
+Lipschitz on $[0,1/2]$, and $\sigma$ is $2$-Lipschitz. Here
+$F(t)=-r(t,a)^p$, $q=u_d$, and $S=\{a\}$. The zero set is the singleton
+$\{R\delta_a\}$. Take $t_n$ equal to $a$ except at coordinate $n$,
+where its symbol is $2$. The deficit of $R\delta_{t_n}$ is $2^{-np}$.
+Coupling equal first symbols gives cost $2^{-n-1}$, which also is
+the lower bound from projecting by the shift. Thus the ratio to
+the square root of the deficit is $2^{n(p/2-1)}/2\to\infty$.
+\end{proof}
+
+The pressure formula also gives the exact maximizers in
+\cite[Examples~27 and 28]{LO}. In Example~27, $\phi(jt)$ is the
+indicator of the future cylinder $[12]$, so $F=\log2+\one_{[12]}$
+and the maximizing laws are $R\eta$ with $\eta([12])=1$. In
+this example the invariant bound $\mu(C)\le1/3$ in the source,
+where $C=[112]\cup[212]$, can be corrected to the sharp bound $1/2$:
+$C$ and $\sigma^{-1}C$ are disjoint, giving $2\mu(C)\le1$, and the
+uniform law on the two alternating sequences attains equality.
+In
+Example~28, $\phi(jt)=\one_{\{j=1\}}-\one_{\{t_1=1\}}$, so
+$F=\log(1+e)-\one_{\{t_1=1\}}$. The pressure is $\log(1+e)$ and every
+maximizer independently prepends with probabilities
+$(e/(1+e),1/(1+e))$ to a future supported on $[2]$. For each of these
+locally constant potentials, the gap outside the maximizing cylinder
+is $1$, so \eqref{eq:growth} holds with $\kappa=4$. Theorem~\ref{thm:criterion}
+applies. For normalized potentials $F=0$ and the tail constraint disappears.
+
+\section{Formal statements and finite calculations}
+In the pinned \href{https://github.com/the-omega-institute/trureturing/blob/0ad94071772b2f32b432905d088bfce029d8d29e/D5/S3/Entropy/LopesOliveiraWassersteinRefutation.lean}{fixed-target Lean source},
+\texttt{result} negates the universal fixed-classical-target bound, and
+\nolinkurl{binary_classical_equilibrium} identifies the actual unique
+classical equilibrium. In the
+\href{https://github.com/the-omega-institute/trureturing/blob/0ad94071772b2f32b432905d088bfce029d8d29e/D5/S3/Entropy/LopesOliveiraFullTail.lean}{full-future Lean source},
+\nolinkurl{full_tail_transport_obstruction} gives the zero deficit and
+the $1/8$ lower bound against every invariant target, using the full
+future and the source metric. The exact value
+$1/6$, the all-$d$ classification, the sharp set-valued bound,
+Corollary~\ref{cor:normalized}, Theorem~\ref{thm:criterion} and
+Corollary~\ref{cor:flat} have written proofs above.
+
+The accompanying \texttt{check.rs} checks the coboundary Lipschitz
+bound on all binary pairs of length two, and enumerates first-mismatch
+costs through length twenty with exact integer arithmetic. It also
+checks the coupling matrix and Pinsker bound on specified finite rational
+grids, using floating-point arithmetic for logarithms.
+The accompanying \texttt{check\_extension.py} tests the log-partition
+identity and softmax bound on finite grids, the cylinder frequencies of
+binary cyclic words through length twelve, and rational costs for
+Corollary~\ref{cor:flat} at $p=4$ and $1\le n\le40$. These finite
+calculations supplement the proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{LO}
+A.~O. Lopes and E.~R. Oliveira,
+\emph{Thermodynamic Formalism for Non-Invariant Probabilities:
+Entropy, Divergence, Channels}, arXiv:2611.13904v1 (2026).
+\url{https://arxiv.org/abs/2611.13904v1}.
+
+\bibitem{Maxmud}
+M. Maxmud, \emph{Effective intrinsic ergodicity and the transport-entropy
+inequality: a relation and applications}, arXiv:2610.26588v1 (2026).
+\url{https://arxiv.org/abs/2610.26588v1}.
+
+\bibitem{SV}
+I. Sason and S. Verd\'u, \emph{$f$-Divergence Inequalities},
+arXiv:1508.00335v7 (2016).
+\url{https://arxiv.org/abs/1508.00335v7}.
+\bibitem{Kloeckner}
+B. R. Kloeckner, \emph{A geometric study of Wasserstein spaces: ultrametrics},
+Mathematika (2015), published online 2014.
+\url{https://doi.org/10.1112/S0025579314000059}.
+\bibitem{LM}
+A. O. Lopes and J. K. Mengue, \emph{On information gain, Kullback-Leibler
+divergence, entropy production and the involution kernel},
+arXiv:2003.02030v2 (2021).
+\url{https://arxiv.org/abs/2003.02030v2}.
+\bibitem{GS}
+A. L. Gibbs and F. E. Su, \emph{On choosing and bounding probability metrics},
+arXiv:math/0209021 (2002).
+\url{https://arxiv.org/abs/math/0209021}.
+\bibitem{RS}
+M. Raginsky and I. Sason, \emph{Concentration of measure inequalities in
+information theory, communications and coding}, second edition,
+arXiv:1212.4663v8 (2015).
+\url{https://arxiv.org/abs/1212.4663v8}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

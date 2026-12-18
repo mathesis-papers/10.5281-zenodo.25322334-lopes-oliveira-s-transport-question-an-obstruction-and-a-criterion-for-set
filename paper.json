@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 100875,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "4de2ce9d63b9fc2876e0f1dbaee558f80dce7b1c6cc98b310b8b96623bec0a77",
+      "sha256": "4de2ce9d63b9fc2876e0f1dbaee558f80dce7b1c6cc98b310b8b96623bec0a77"
+    },
+    "source": {
+      "bytes": 15683,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "8cc5383eb441632fe25db8e4f64f6b76f8783c0cc4b9a5713b68ac69bca9b150",
+      "sha256": "8cc5383eb441632fe25db8e4f64f6b76f8783c0cc4b9a5713b68ac69bca9b150"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "For the question about a similar expression in Lopes and Oliveira, Thermodynamic Formalism for Non-Invariant Probabilities, arXiv:2611.13904v1, Section 8, p. 36, the extension keeping the classical equilibrium as a fixed target fails: their two-point maximal-entropy measure has zero non-invariant pressure deficit and Wasserstein distance 1/6 from the fair Bernoulli equilibrium. The obstruction is the freedom to change the entire future without changing the conditional first-symbol entropy. For constant potentials on every finite full shift, we characterize the zero-deficit measures and prove a transport bound to this set, with constant 1/(2 sqrt(2)), optimal already for the binary alphabet. The same conditional coupling gives a corresponding bound for normalized positive Hölder Jacobians. For an arbitrary Lipschitz potential, we show that a square-root deficit bound to the maximizing set holds exactly when the maximum of its conditional log-partition function has quadratic growth away from the maximizing tails. A Lipschitz example with a flatter maximum excludes any universal extension to unnormalized potentials.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": "10.5281/zenodo.25322334",
+    "current_version": 2,
+    "doi": "10.5281/zenodo.25322335",
+    "kind": "note",
+    "lean_source": {
+      "revision": "0ad94071772b2f32b432905d088bfce029d8d29e",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/0ad94071772b2f32b432905d088bfce029d8d29e/D5/S3/Entropy/LopesOliveiraWassersteinRefutation.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 100875,
+      "sha256": "4de2ce9d63b9fc2876e0f1dbaee558f80dce7b1c6cc98b310b8b96623bec0a77",
+      "url": "/api/v1/collected-papers/lopes-oliveira-2026-fixed-classical-target-wasserstein/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-17T09:37:57.858367Z",
+    "record": "lopes-oliveira-2026-fixed-classical-target-wasserstein",
+    "repository_name": "10.5281-zenodo.25322334-lopes-oliveira-s-transport-question-an-obstruction-and-a-criterion-for-set",
+    "source": {
+      "bytes": 15683,
+      "sha256": "8cc5383eb441632fe25db8e4f64f6b76f8783c0cc4b9a5713b68ac69bca9b150",
+      "url": "/api/v1/collected-papers/lopes-oliveira-2026-fixed-classical-target-wasserstein/files/source?version=2"
+    },
+    "title": "Lopes–Oliveira's transport question: an obstruction and a criterion for set-valued bounds",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-17T09:37:57.858367Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "lopes-oliveira-2026-fixed-classical-target-wasserstein"
+  }
+}
